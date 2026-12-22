@@ -11,7 +11,9 @@ READ_CHUNK = 8192
 def main() -> int:
     buffer = bytearray()
     while True:
-        chunk = sys.stdin.buffer.read(READ_CHUNK)
+        # read1() returns as soon as any data is available; read(n) would block
+        # until n bytes or EOF and hold back bridge.ready and every other event.
+        chunk = sys.stdin.buffer.read1(READ_CHUNK)
         if not chunk:
             break
         buffer.extend(chunk)

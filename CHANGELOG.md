@@ -3,6 +3,15 @@
 All notable user-visible changes are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Sign-in did nothing on machines with `python3`: the NDJSON line relay used
+  `read(8192)`, which blocks until 8 KiB or EOF, so `bridge.ready` never reached
+  Quickshell and every queued request (including `auth.login`) was never sent.
+  The relay now uses `read1()` and forwards lines as they arrive.
+
 ## [1.0.2] - 2026-09-01
 
 ### Security
